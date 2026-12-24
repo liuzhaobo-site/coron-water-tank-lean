@@ -38,6 +38,9 @@ CoronCritical.SubmissionFull.submission_appendix_bounds_via_tent in lean/AuditOf
 
 Use 64-bit Windows, PowerShell, Python 3.11 or later, Git, tar.exe and
 [Elan](https://github.com/leanprover/elan). Use a short writable path.
+Run `py -3 --version` to check that the Python launcher selects Python 3.11 or later.
+If `py` is unavailable or selects an older version, replace `py -3` in step 3 with
+`& 'C:\path\to\python.exe'`, using the actual path to Python 3.11 or later.
 The verifier checks the exact Windows release of Lean 4.35.0
 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc).
 Run the commands in the same PowerShell session. Stop if any command fails.
@@ -83,8 +86,8 @@ Set-Location $root
 $out = Join-Path $work 'results'
 py -3 -X utf8 verify.py --project "$project" --lean "$lean" --output "$out" --jobs 1
 if ($LASTEXITCODE -ne 0) { throw 'Verification failed' }
-Get-Content "$out\summary.json"
-Get-Content "$out\logs\AuditOfficial.log"
+Get-Content -Encoding UTF8 "$out\summary.json"
+Get-Content -Encoding UTF8 "$out\logs\AuditOfficial.log"
 ```
 
 The script checks file hashes and four external configuration files, compiles
