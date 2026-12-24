@@ -13,6 +13,8 @@ the verification script and a pinned archive of external sources. The paper uses
 the SIAM layout. The arXiv v3 source uses a different layout with the same
 mathematical text and equation numbers. Use theorem numbers rather than page numbers.
 
+The system labeled (1.6) in the comments of `CoronCritical/CriticalParameters.lean` in the external dependencies is equation (1.5) in the current paper.
+
 ## Where to start
 
 Open lean/AuditOfficial.lean for the main statements and their axiom checks.
